@@ -1,5 +1,4 @@
-
-name: Build Ludo 8 APK
+name: Build Ludo 8 APK Lite
 
 on:
   workflow_dispatch:
@@ -9,7 +8,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout source
         uses: actions/checkout@v5
@@ -26,8 +24,7 @@ jobs:
           packages: platform-tools
 
       - name: Install Android SDK platform
-        run: |
-          sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
+        run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -40,6 +37,6 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: Ludo8-Android-APK
+          name: Ludo8-Android-APK-Lite
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
